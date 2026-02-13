@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e74c3c" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#e74c3c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="eye" cx="40%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="60%" stop-color="#c0392b"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </radialGradient>
+  </defs>
+  <!-- Glow -->
+  <circle cx="60" cy="60" r="58" fill="url(#glow)"/>
+  <!-- Outer ring -->
+  <circle cx="60" cy="60" r="45" fill="none" stroke="#c0392b" stroke-width="2" opacity="0.3"/>
+  <!-- Eye -->
+  <circle cx="60" cy="60" r="32" fill="url(#eye)"/>
+  <!-- Pupil -->
+  <circle cx="60" cy="60" r="10" fill="#0a0a0b"/>
+  <!-- Pupil inner glow -->
+  <circle cx="60" cy="60" r="10" fill="none" stroke="#c0392b" stroke-width="1" opacity="0.5"/>
+  <!-- Highlight -->
+  <circle cx="50" cy="50" r="5" fill="white" opacity="0.15"/>
+</svg>

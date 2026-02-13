@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Verify version matches script
+        run: |
+          SCRIPT_VERSION=$(grep '^VERSION=' saurons-eye | head -1 | cut -d'"' -f2)
+          TAG_VERSION="${{ steps.version.outputs.VERSION }}"
+          TAG_VERSION="${TAG_VERSION#v}"
+          if [ "$SCRIPT_VERSION" != "$TAG_VERSION" ]; then
+            echo "Version mismatch: script=$SCRIPT_VERSION tag=$TAG_VERSION"
+            exit 1
+          fi
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: saurons-eye
+          generate_release_notes: true
+          body: |
+            ## Installation
+
+            ```bash
+            # Homebrew
+            brew tap jorrikklijnsma/saurons-eye
+            brew install saurons-eye
+
+            # Quick install
+            curl -fsSL https://raw.githubusercontent.com/jorrikklijnsma/saurons-eye/main/install.sh | bash
+
+            # Manual
+            curl -o saurons-eye https://raw.githubusercontent.com/jorrikklijnsma/saurons-eye/${{ steps.version.outputs.VERSION }}/saurons-eye
+            chmod +x saurons-eye
+            sudo mv saurons-eye /usr/local/bin/
+            ```
